@@ -3,153 +3,301 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASIG | Elite Management Consultancy & Publishing</title>
+    <title>ALI SOVEREIGN INSIGHTS GROUP | Corporate Command &amp; Turnkey Engineering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #05080f;
-            --card-bg: rgba(13, 19, 34, 0.92);
-            --card-hover: rgba(19, 28, 49, 0.98);
-            --accent-gold: #c5a059;
-            --accent-gold-hover: #e2c27c;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --border-color: rgba(197, 160, 89, 0.25);
-            --border-glow: rgba(197, 160, 89, 0.5);
+            --bg-primary: #030509;
+            --bg-secondary: #070b14;
+            --chamber-bg: rgba(10, 15, 28, 0.92);
+            --chamber-hover: rgba(15, 23, 42, 0.98);
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dim: rgba(212, 175, 55, 0.24);
+            --gold-glow: rgba(212, 175, 55, 0.48);
+            --whatsapp-green: #25D366;
+            --linkedin-blue: #0a66c2;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.7;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.75;
             overflow-x: hidden;
-            /* Rich multi-layered background with subtle professional gradients and office texture */
-            background-image: 
-                linear-gradient(to bottom, rgba(5, 8, 15, 0.82), rgba(5, 8, 15, 0.96)),
-                url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2000&auto=format&fit=crop');
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(212, 175, 55, 0.14), transparent 40%),
+                radial-gradient(circle at 88% 42%, rgba(30, 58, 138, 0.16), transparent 45%),
+                radial-gradient(circle at 22% 86%, rgba(212, 175, 55, 0.10), transparent 42%),
+                linear-gradient(to bottom, rgba(3, 5, 9, 0.86), rgba(3, 5, 9, 0.98)),
+                url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
         }
 
-        /* Active Office Working Environment Banner */
-        .office-banner {
-            width: 100%;
-            height: 380px;
-            object-fit: cover;
-            opacity: 0.4;
-            border-bottom: 2px solid var(--border-color);
+        .hero-backdrop {
             position: absolute;
             top: 0;
             left: 0;
-            z-index: 1;
+            width: 100%;
+            height: 580px;
+            background: linear-gradient(to bottom, rgba(3, 5, 9, 0.35), var(--bg-primary)),
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.42;
+            z-index: 0;
+            pointer-events: none;
         }
 
+        /* Top Corporate Navigation */
         header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            background: rgba(5, 8, 15, 0.96);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-color);
+            background: rgba(3, 5, 9, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gold-dim);
             z-index: 1000;
+            padding: 0.95rem 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 5%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
         }
 
-        .logo {
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: var(--accent-gold);
-            letter-spacing: 2px;
-            text-transform: uppercase;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
             text-decoration: none;
+        }
+
+        .brand-svg-logo {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+            transition: transform 0.35s ease;
+        }
+
+        .brand:hover .brand-svg-logo {
+            transform: scale(1.05);
+        }
+
+        .brand-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            color: var(--gold-light);
+            line-height: 1.1;
+        }
+
+        .brand-subtext {
+            font-size: 0.64rem;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-top: 2px;
         }
 
         nav {
             display: flex;
             gap: 1.5rem;
-        }
-
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--accent-gold);
-        }
-
-        .hero {
-            position: relative;
-            z-index: 2;
-            padding: 12rem 5% 5rem 5%;
-            max-width: 1300px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 3rem;
             align-items: center;
         }
 
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold-light);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 2;
+            padding: 11.5rem 6% 4.5rem 6%;
+            max-width: 1380px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold-dim);
+            padding: 0.45rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 1.4rem;
+        }
+
+        .pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold-primary);
+            box-shadow: 0 0 10px var(--gold-primary);
+        }
+
         .hero-content h1 {
-            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.3rem, 4.2vw, 3.5rem);
             font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 1.2rem;
-            background: linear-gradient(135deg, #ffffff 30%, var(--accent-gold) 100%);
+            line-height: 1.15;
+            margin-bottom: 1.3rem;
+            background: linear-gradient(135deg, #ffffff 25%, var(--gold-light) 65%, var(--gold-primary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero-content p {
-            font-size: clamp(1rem, 1.5vw, 1.1rem);
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 650px;
         }
 
-        .badge-box {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(197, 160, 89, 0.08);
-            border: 1px solid var(--border-color);
-            padding: 0.4rem 1rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            color: var(--accent-gold);
-            margin-bottom: 1.2rem;
-            letter-spacing: 0.5px;
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
             flex-wrap: wrap;
         }
 
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, var(--gold-primary), #b89028);
+            color: #030509;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.45);
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(37, 211, 102, 0.13);
+            border: 1px solid rgba(37, 211, 102, 0.48);
+            color: #4ade80;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--whatsapp-green);
+            color: #030509;
+            box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn-linkedin {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(10, 102, 194, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-linkedin:hover {
+            background: var(--linkedin-blue);
+            color: #ffffff;
+            box-shadow: 0 10px 28px rgba(10, 102, 194, 0.4);
+            transform: translateY(-2px);
+        }
+
         .hero-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-            backdrop-filter: blur(10px);
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(7, 11, 20, 0.98));
+            border: 1px solid var(--gold-dim);
+            padding: 2.2rem;
+            border-radius: 16px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
         }
 
         .hero-card h3 {
-            color: var(--accent-gold);
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 1.25rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--gold-dim);
+            letter-spacing: 1px;
         }
 
         .hero-card ul {
@@ -157,257 +305,628 @@
         }
 
         .hero-card ul li {
-            margin-bottom: 0.8rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            margin-bottom: 0.95rem;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
             display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            word-break: break-word;
+            align-items: flex-start;
+            gap: 0.7rem;
         }
 
         .hero-card ul li::before {
-            content: "▪";
-            color: var(--accent-gold);
+            content: "◆";
+            color: var(--gold-primary);
+            font-size: 0.75rem;
+            margin-top: 0.2rem;
         }
 
+        .hero-card ul li strong {
+            color: var(--text-primary);
+        }
+
+        /* Section Styling */
         section {
-            padding: 5rem 5%;
-            max-width: 1300px;
+            padding: 5rem 6%;
+            max-width: 1380px;
             margin: 0 auto;
             position: relative;
             z-index: 2;
         }
 
-        .section-title {
+        .section-header {
             text-align: center;
-            margin-bottom: 3.5rem;
+            margin-bottom: 3rem;
         }
 
-        .section-title h2 {
-            font-size: clamp(1.8rem, 3vw, 2.2rem);
+        .section-header span {
+            display: inline-block;
+            color: var(--gold-primary);
+            font-size: 0.8rem;
             font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 0.5rem;
-        }
-
-        .section-title p {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            letter-spacing: 1px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
+            margin-bottom: 0.6rem;
         }
 
-        .grid-3 {
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin: 1rem auto 0 auto;
+        }
+
+        /* Top 10 Main Service Selector Buttons */
+        .service-selector-panel {
+            background: linear-gradient(150deg, rgba(12, 18, 33, 0.95), rgba(6, 10, 19, 0.98));
+            border: 1px solid var(--gold-dim);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 3.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .service-selector-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            margin-bottom: 1.1rem;
+            text-align: center;
+        }
+
+        .service-buttons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.8rem;
         }
 
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
+        .service-nav-btn {
+            background: rgba(16, 24, 42, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: var(--text-primary);
+            padding: 0.78rem 1rem;
+            border-radius: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.28s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+        }
+
+        .service-nav-btn .btn-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: rgba(212, 175, 55, 0.14);
+            color: var(--gold-light);
+            font-size: 0.75rem;
+            font-weight: 800;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .service-nav-btn:hover,
+        .service-nav-btn.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+            border-color: var(--gold-primary);
+            color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.18);
+        }
+
+        .service-nav-btn.active .btn-num {
+            background: var(--gold-primary);
+            color: #030509;
+        }
+
+        /* 10 Dedicated Corporate Rooms ("10 Room Type" Architecture) */
+        .rooms-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        .corporate-room {
+            scroll-margin-top: 96px;
+            background: var(--chamber-bg);
+            border: 1px solid var(--gold-dim);
+            border-radius: 18px;
             overflow: hidden;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            transition: all 0.35s ease;
         }
 
-        .card:hover {
-            border-color: var(--border-glow);
-            transform: translateY(-5px);
-            background: var(--card-hover);
+        .corporate-room:hover {
+            border-color: var(--gold-glow);
+            background: var(--chamber-hover);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 24px rgba(212, 175, 55, 0.12);
         }
 
-        .card-img {
+        .corporate-room.chamber-highlighted {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 36px rgba(212, 175, 55, 0.32);
+        }
+
+        .room-visual {
+            position: relative;
             width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-bottom: 1px solid var(--border-color);
+            height: 100%;
+            min-height: 260px;
+            border-right: 1px solid var(--gold-dim);
+            overflow: hidden;
         }
 
-        .card-content {
-            padding: 2rem;
+        .room-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .corporate-room:hover .room-visual img {
+            transform: scale(1.05);
+        }
+
+        .room-chamber-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(3, 5, 9, 0.88);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            padding: 0.35rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+        }
+
+        .room-body {
+            padding: 2.2rem 2.5rem;
             display: flex;
             flex-direction: column;
+            justify-content: center;
+        }
+
+        .room-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.6rem;
+        }
+
+        .room-category {
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+        }
+
+        .room-code-pill {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .room-body h3 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+            color: var(--gold-light);
+            margin-bottom: 0.85rem;
+        }
+
+        .room-body p {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            line-height: 1.78;
+            margin-bottom: 1.2rem;
+        }
+
+        .room-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .room-tag {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: var(--text-primary);
+            padding: 0.35rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Detailed Fire Safety & Fire Fighting Contracting Division */
+        .engineering-showcase {
+            background: linear-gradient(145deg, rgba(13, 20, 36, 0.95), rgba(6, 10, 19, 0.99));
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            border-radius: 22px;
+            padding: 3.8rem 3rem;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.78);
+        }
+
+        .sub-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .fire-subcard {
+            background: rgba(8, 13, 24, 0.94);
+            border: 1px solid var(--gold-dim);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fire-subcard:hover {
+            border-color: var(--gold-glow);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .fire-subcard img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--gold-dim);
+        }
+
+        .fire-subcard-content {
+            padding: 1.6rem;
             flex-grow: 1;
         }
 
-        .card h3 {
-            font-size: 1.2rem;
-            color: var(--accent-gold);
+        .fire-subcard-content h4 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 0.6rem;
+        }
+
+        .fire-subcard-content p {
+            color: var(--text-secondary);
+            font-size: 0.89rem;
+            line-height: 1.68;
+        }
+
+        .turnkey-highlight {
+            margin-top: 3rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(11, 17, 30, 0.94));
+            border: 1px solid var(--gold-dim);
+            border-left: 4px solid var(--gold-primary);
+            border-radius: 12px;
+            padding: 2.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .turnkey-highlight h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 1.35rem;
+        }
+
+        .turnkey-highlight p {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+        }
+
+        .sector-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .sector-badge {
+            background: rgba(3, 5, 9, 0.9);
+            border: 1px solid var(--gold-dim);
+            color: var(--gold-light);
+            padding: 0.5rem 1.15rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+
+        /* Founder & CEO Executive Section */
+        .founder-card {
+            background: linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(6, 10, 19, 0.99));
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 1040px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 2.8rem;
+            align-items: center;
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.8);
+        }
+
+        .founder-photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.22);
+            background: rgba(8, 13, 24, 0.95);
+        }
+
+        .founder-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .founder-role-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid var(--gold-dim);
+            color: var(--gold-light);
+            padding: 0.35rem 0.95rem;
+            border-radius: 50px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
             margin-bottom: 0.8rem;
         }
 
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
+        .founder-details h3 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
         }
 
-        .policy-section {
-            background: rgba(13, 19, 34, 0.75);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-            backdrop-filter: blur(12px);
+        .founder-title-line {
+            color: var(--gold-primary);
+            font-weight: 700;
+            font-size: 0.98rem;
+            letter-spacing: 0.8px;
+            margin-bottom: 1.2rem;
         }
 
+        .founder-details p {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            margin-bottom: 1.8rem;
+            line-height: 1.78;
+        }
+
+        .founder-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Infrastructure & Policy */
         .policy-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 2.5rem;
         }
 
-        .policy-box {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 2.5rem;
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
+        .policy-card {
+            background: var(--chamber-bg);
+            border: 1px solid var(--gold-dim);
+            padding: 2.6rem;
+            border-radius: 16px;
+            backdrop-filter: blur(14px);
         }
 
-        .policy-box h3 {
-            color: var(--accent-gold);
+        .policy-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
             font-size: 1.3rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.3rem;
         }
 
-        .policy-box ul {
+        .policy-card ul {
             list-style: none;
         }
 
-        .policy-box ul li {
-            margin-bottom: 0.9rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+        .policy-card ul li {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.93rem;
             position: relative;
-            padding-left: 1.4rem;
+            padding-left: 1.6rem;
         }
 
-        .policy-box ul li::before {
+        .policy-card ul li::before {
             content: "✓";
             position: absolute;
             left: 0;
-            color: var(--accent-gold);
-            font-weight: bold;
+            color: var(--gold-primary);
+            font-weight: 800;
         }
 
-        .author-box {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 3rem;
+        .policy-card ul li strong {
+            color: var(--text-primary);
+        }
+
+        /* Author & Compliance Cards */
+        .spotlight-box {
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(7, 11, 20, 0.98));
+            border: 1px solid var(--gold-dim);
+            border-radius: 18px;
+            padding: 3.5rem 2.5rem;
             text-align: center;
-            max-width: 900px;
+            max-width: 940px;
             margin: 0 auto;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
         }
 
-        .author-box h3 {
-            font-size: 1.8rem;
-            color: var(--accent-gold);
+        .spotlight-box h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.75rem;
+            color: var(--gold-light);
             margin-bottom: 1rem;
         }
 
-        .author-box p {
-            color: var(--text-muted);
+        .spotlight-box p {
+            color: var(--text-secondary);
             margin-bottom: 2rem;
-            font-size: 0.95rem;
+            font-size: 0.98rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .author-btn {
+        .udyam-number-box {
             display: inline-block;
-            background: transparent;
-            border: 1px solid var(--accent-gold);
-            color: var(--accent-gold);
-            padding: 0.9rem 2.5rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
+            font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            background: rgba(212, 175, 55, 0.08);
+            padding: 1.1rem 2.2rem;
+            border-radius: 10px;
+            border: 1px solid var(--gold-dim);
         }
 
-        .author-btn:hover {
-            background: var(--accent-gold);
-            color: var(--bg-color);
-            box-shadow: 0 0 20px rgba(197, 160, 89, 0.4);
-        }
-
-        .contact-section {
-            text-align: center;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 3.5rem 1.5rem;
-            margin: 3rem auto;
-            max-width: 900px;
-            backdrop-filter: blur(10px);
-        }
-
-        .contact-section h2 {
-            font-size: clamp(1.6rem, 2.5vw, 2rem);
-            margin-bottom: 1rem;
-            color: var(--text-main);
-        }
-
-        .contact-section p {
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-            font-size: 0.95rem;
-            padding: 0 1rem;
-        }
-
-        .email-links {
+        /* Contact Section */
+        .contact-channels {
             display: flex;
             justify-content: center;
-            gap: 1.5rem;
+            gap: 1.2rem;
             flex-wrap: wrap;
         }
 
-        .email-btn {
+        .btn-outline-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
             background: transparent;
-            border: 1px solid var(--accent-gold);
-            color: var(--accent-gold);
-            padding: 0.8rem 1.8rem;
-            border-radius: 6px;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             transition: all 0.3s ease;
             word-break: break-all;
         }
 
-        .email-btn:hover {
-            background: var(--accent-gold);
-            color: var(--bg-color);
-            box-shadow: 0 0 20px rgba(197, 160, 89, 0.4);
+        .btn-outline-gold:hover {
+            background: var(--gold-primary);
+            color: #030509;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Floating WhatsApp Message Button (No Number Displayed) */
+        .floating-wa {
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            z-index: 999;
+            background: linear-gradient(135deg, #25D366, #1ebe5d);
+            color: #030509;
+            padding: 0.85rem 1.4rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .floating-wa:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 38px rgba(37, 211, 102, 0.6);
         }
 
         footer {
             text-align: center;
-            padding: 2.5rem 1rem;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 0.8rem;
+            padding: 2.8rem 1.5rem;
+            border-top: 1px solid var(--gold-dim);
+            background: rgba(3, 5, 9, 0.96);
+            color: var(--text-secondary);
+            font-size: 0.84rem;
             position: relative;
             z-index: 2;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 1020px) {
+            .corporate-room {
+                grid-template-columns: 1fr;
+            }
+            .room-visual {
+                border-right: none;
+                border-bottom: 1px solid var(--gold-dim);
+                height: 230px;
+                min-height: 230px;
+            }
+        }
+
+        @media (max-width: 980px) {
             .hero {
                 grid-template-columns: 1fr;
-                padding-top: 9rem;
+                padding-top: 9.5rem;
                 text-align: center;
             }
-            .badge-box {
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
                 justify-content: center;
             }
             .hero-card {
                 text-align: left;
+            }
+            .founder-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 2.2rem 1.5rem;
+            }
+            .founder-photo-frame {
+                max-width: 260px;
+                margin: 0 auto;
+            }
+            .founder-actions {
+                justify-content: center;
             }
             .policy-grid {
                 grid-template-columns: 1fr;
@@ -415,21 +934,38 @@
             nav {
                 display: none;
             }
+            .engineering-showcase {
+                padding: 2.4rem 1.3rem;
+            }
+            .room-body {
+                padding: 1.6rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Active Office Workspace Banner Image -->
-    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000&auto=format&fit=crop" alt="Active Corporate Office Team Working" class="office-banner">
+    <div class="hero-backdrop"></div>
 
     <header>
-        <a href="#" class="logo">ASIG</a>
+        <a href="#" class="brand">
+            <svg class="brand-svg-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ASIG Logo">
+                <rect x="3" y="3" width="58" height="58" rx="14" fill="#080d18" stroke="#d4af37" stroke-width="2.2"/>
+                <polygon points="32,11 49,47 41.5,47 32,26.5 22.5,47 15,47" fill="#f3e5ab"/>
+                <line x1="21" y1="39" x2="43" y2="39" stroke="#d4af37" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="32" cy="11" r="2.8" fill="#d4af37"/>
+            </svg>
+            <div class="brand-meta">
+                <span class="brand-text">ASIG</span>
+                <span class="brand-subtext">Sovereign Enterprise</span>
+            </div>
+        </a>
         <nav>
             <a href="#overview">Overview</a>
-            <a href="#operations">Operations</a>
-            <a href="#requirements">Infrastructure</a>
-            <a href="#author">Author Profile</a>
+            <a href="#service-rooms">10 Service Rooms</a>
+            <a href="#fire-safety">Fire Engineering</a>
+            <a href="#founder">Founder &amp; CEO</a>
+            <a href="#standards">Protocols</a>
             <a href="#compliance">Compliance</a>
             <a href="#contact">Contact</a>
         </nav>
@@ -437,143 +973,510 @@
 
     <section class="hero" id="overview">
         <div class="hero-content">
-            <div class="badge-box">
-                <span>MSME Registered Enterprise</span> • <span>India</span>
+            <div class="pill-badge">
+                <span class="pill-dot"></span>
+                <span>MSME Registered Enterprise • 10 Dedicated Operational Rooms • India</span>
             </div>
-            <h1>Ali Sovereign Insights Group</h1>
-            <p>An elite management consultancy, strategic advisory, and independent intellectual publishing house. We drive structural innovation, systemic analysis, and high-level corporate governance.</p>
+            <h1>ALI SOVEREIGN INSIGHTS GROUP</h1>
+            <p>A premier corporate consultancy, real estate and technical advisory firm, independent publishing house, and turnkey Fire Safety &amp; Fire Fighting Engineering contractor operating across 10 specialized enterprise chambers.</p>
+            <div class="hero-actions">
+                <a href="https://wa.me/917880355100?text=Hello%20ALI%20SOVEREIGN%20INSIGHTS%20GROUP%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    Message on WhatsApp
+                </a>
+                <a href="https://www.linkedin.com/in/arman-ali-01825343b" target="_blank" rel="noopener noreferrer" class="btn-linkedin">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                    LinkedIn Profile
+                </a>
+                <a href="#service-rooms" class="btn-gold">Select a Service Room</a>
+            </div>
         </div>
+
         <div class="hero-card">
             <h3>Enterprise Credentials</h3>
             <ul>
-                <li><strong>Entity Name:</strong> Ali Sovereign Insights Group (ASIG)</li>
-                <li><strong>Core Domain:</strong> Management Consultancy & Advisory</li>
-                <li><strong>Registration:</strong> Udyam Registered (MSME)</li>
+                <li><strong>Entity Name:</strong> ALI SOVEREIGN INSIGHTS GROUP (ASIG)</li>
+                <li><strong>Leadership:</strong> MD ARMAN ALI — Founder &amp; CEO</li>
+                <li><strong>Registration:</strong> Udyam Registered (Ministry of MSME)</li>
                 <li><strong>Udyam Reg. No:</strong> UDYAM-UP-47-0061707</li>
-                <li><strong>Jurisdiction:</strong> Republic of India</li>
+                <li><strong>Architecture:</strong> 10 Dedicated Operational Service Rooms</li>
             </ul>
         </div>
     </section>
 
-    <section id="operations">
-        <div class="section-title">
-            <p>Comprehensive Architecture</p>
-            <h2>Corporate Work & Operational Scope</h2>
+    <!-- 10 Dedicated Service Rooms ("10 Room Type") with Top Main Service Buttons -->
+    <section id="service-rooms">
+        <div class="section-header">
+            <span>Enterprise Command Chambers</span>
+            <h2>10 Dedicated Service Rooms</h2>
+            <div class="section-divider"></div>
         </div>
-        <div class="grid-3">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=600&auto=format&fit=crop" alt="Management Consultancy" class="card-img">
-                <div class="card-content">
+
+        <!-- Top Buttons for All 10 Main Services -->
+        <div class="service-selector-panel" aria-label="10 Main Services Navigation">
+            <div class="service-selector-label">Select a Main Service Room</div>
+            <div class="service-buttons-grid">
+                <a href="#room-01" class="service-nav-btn" data-room="room-01">
+                    <span class="btn-num">01</span>
+                    <span>Management Consultancy</span>
+                </a>
+                <a href="#room-02" class="service-nav-btn" data-room="room-02">
+                    <span class="btn-num">02</span>
+                    <span>Real Estate Advisory &amp; Contracting</span>
+                </a>
+                <a href="#room-03" class="service-nav-btn" data-room="room-03">
+                    <span class="btn-num">03</span>
+                    <span>Book &amp; Publication Publishing</span>
+                </a>
+                <a href="#room-04" class="service-nav-btn" data-room="room-04">
+                    <span class="btn-num">04</span>
+                    <span>Video &amp; Media Post-Production</span>
+                </a>
+                <a href="#room-05" class="service-nav-btn" data-room="room-05">
+                    <span class="btn-num">05</span>
+                    <span>Professional &amp; Technical Advisory</span>
+                </a>
+                <a href="#room-06" class="service-nav-btn" data-room="room-06">
+                    <span class="btn-num">06</span>
+                    <span>Office Support &amp; Client Operations</span>
+                </a>
+                <a href="#room-07" class="service-nav-btn" data-room="room-07">
+                    <span class="btn-num">07</span>
+                    <span>Corporate Investigation &amp; Due Diligence</span>
+                </a>
+                <a href="#room-08" class="service-nav-btn" data-room="room-08">
+                    <span class="btn-num">08</span>
+                    <span>IT Consultancy &amp; Facilities Management</span>
+                </a>
+                <a href="#room-09" class="service-nav-btn" data-room="room-09">
+                    <span class="btn-num">09</span>
+                    <span>Human Resources Provision &amp; Management</span>
+                </a>
+                <a href="#room-10" class="service-nav-btn" data-room="room-10">
+                    <span class="btn-num">10</span>
+                    <span>Fire Safety &amp; Fire Fighting Contracting</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="rooms-stack">
+            <!-- Room 01 -->
+            <article class="corporate-room" id="room-01">
+                <div class="room-visual">
+                    <span class="room-chamber-badge">Room 01</span>
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop" alt="Management Consultancy Room">
+                </div>
+                <div class="room-body">
+                    <div class="room-top-row">
+                        <span class="room-category">Corporate Strategy &amp; Governance</span>
+                        <span class="room-code-pill">Enterprise Room 01 / 10</span>
+                    </div>
                     <h3>Management Consultancy</h3>
-                    <p>Providing cutting-edge advisory services on corporate strategy, operational streamlining, governance frameworks, and enterprise scaling models tailored for modern businesses.</p>
+                    <p>Strategic corporate advisory, business restructuring, operational streamlining, governance architecture, and executive decision support designed for high-growth institutions and commercial enterprises.</p>
+                    <div class="room-highlights">
+                        <span class="room-tag">Corporate Restructuring</span>
+                        <span class="room-tag">Governance Frameworks</span>
+                        <span class="room-tag">Operational Optimization</span>
+                        <span class="room-tag">Executive Strategy</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Room 02 -->
+            <article class="corporate-room" id="room-02">
+                <div class="room-visual">
+                    <span class="room-chamber-badge">Room 02</span>
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop" alt="Real Estate Advisory and Contracting Room">
+                </div>
+                <div class="room-body">
+                    <div class="room-top-row">
+                        <span class="room-category">Property &amp; Asset Advisory</span>
+                        <span class="room-code-pill">Enterprise Room 02 / 10</span>
+                    </div>
+                    <h3>Real Estate Advisory &amp; Contracting</h3>
+                    <p>Comprehensive commercial, institutional, and industrial real estate advisory, site feasibility evaluation, property portfolio structuring, and contract-based real estate management services.</p>
+                    <div class="room-highlights">
+                        <span class="room-tag">Commercial &amp; Institutional Assets</span>
+                        <span class="room-tag">Site Feasibility</span>
+                        <span class="room-tag">Contract Property Management</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Room 03 -->
+            <article class="corporate-room" id="room-03">
+                <div class="room-visual">
+                    <span class="room-chamber-badge">Room 03</span>
+                    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800&auto=format&fit=crop" alt="Book and Publication Publishing Room">
+                </div>
+                <div class="room-body">
+                    <div class="room-top-row">
+                        <span class="room-category">Editorial &amp; Publishing House</span>
+                        <span class="room-code-pill">Enterprise Room 03 / 10</span>
+                    </div>
+                    <h3>Book &amp; Publication Publishing</h3>
+                    <p>End-to-end editorial curation, manuscript refinement, layout engineering, and global publication of non-fiction books, corporate brochures, technical leaflets, and reference monographs.</p>
+                    <div class="room-highlights">
+                        <span class="room-tag">Books &amp; Monographs</span>
+                        <span class="room-tag">Corporate Brochures</span>
+                        <span class="room-tag">Editorial &amp; Print Architecture</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Room 04 -->
+            <article class="corporate-room" id="room-04">
+                <div class="room-visual">
+                    <span class="room-chamber-badge">Room 04</span>
+                    <img src="https://images.unsplash.com/photo-1574717024653-61fd232d460d?q=80&w=800&auto=format&fit=crop" alt="Video and Media Post-Production Room">
+                </div>
+                <div class="room-body">
+                    <div class="room-top-row">
+                        <span class="room-category">Media &amp; Post-Production Studio</span>
+                        <span class="room-code-pill">Enterprise Room 04 / 10</span>
+                    </div>
+                    <h3>Video &amp; Media Post-Production</h3>
+                    <p>High-precision film editing, sound engineering, visual finishing, and multimedia post-production for corporate briefings, institutional documentaries, and brand communications.</p>
+                    <div class="room-highlights">
+                        <span class="room-tag">Precision Editing</span>
+                        <span class="room-tag">Audio &amp; Visual Finishing</span>
+                        <span class="room-tag">Corporate Media</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Room 05 -->
+            <article class="corporate-room" id="room-05">
+                <div class="room-visual">
+                    <span class="room-chamber-badge">Room 05</span>
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=800&auto=format&fit=crop" alt="Professional and Technical Advisory Room">
+                </div>
+                <div class="room-body">
+                    <div class="room-top-row">
+                        <span class="room-category">Technical &amp; Tender Consulting</span>
+                        <span class="room-code-pill">Enterprise Room 05 / 10</span>
+                    </div>
+                    <h3>Professional &amp; Technical Advisory</h3>
+                    <p>Specialized technical project evaluations, feasibility studies, institutional tender preparation, and multidisciplinary analytical consulting for complex corporate and public mandates.</p>
+                    <div class="room-highlights">
+                        <span class="room-tag">Feasibility Studies</span>
+                        <span class="room-tag">Tender &amp; Bid Advisory</span>
+                        <span class="room-tag">Technical Audits</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Room 06 -->
+            <article class="corporate-room" id="room-06">
+                <div class="room-visual">
+                    <span class="room-chamber-badge">Room 06</span>
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800&auto=format&fit=crop" alt="Office Support and Client Operations Room">
+                </div>
+                <div class="room-body">
+                    <div class="room-top-row">
+                        <span class="room-category">Administrative &amp; Desk Operations</span>
+                        <span class="room-code-pill">Enterprise Room 06 / 10</span>
+                    </div>
+                    <h3>Office Support &amp; Client Operations</h3>
+                    <p>Structured administrative back-office coordination, dedicated client helpdesk management, documentation control, and responsive business communication workflows.</p>
+                    <div class="room-highlights">
+                        <span class="room-tag">Back-Office Coordination</span>
+                        <span class="room-tag">Client Desk Operations</span>
+                        <span class="room-tag">Document Control</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Room 07 -->
+            <article class="corporate-room" id="room-07">
+                <div class="room-visual">
+                    <span class="room-chamber-badge">Room 07</span>
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=800&auto=format&fit=crop" alt="Corporate Investigation and Due Diligence Room">
+                </div>
+                <div class="room-body">
+                    <div class="room-top-row">
+                        <span class="room-category">Risk &amp; Verification Unit</span>
+                        <span class="room-code-pill">Enterprise Room 07 / 10</span>
+                    </div>
+                    <h3>Corporate Investigation &amp; Due Diligence</h3>
+                    <p>Confidential fact-finding inquiries, vendor and partner due diligence, risk verification, and compliance-focused investigative reporting with strict discretion.</p>
+                    <div class="room-highlights">
+                        <span class="room-tag">Corporate Due Diligence</span>
+                        <span class="room-tag">Risk &amp; Background Verification</span>
+                        <span class="room-tag">Confidential Reporting</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Room 08 -->
+            <article class="corporate-room" id="room-08">
+                <div class="room-visual">
+                    <span class="room-chamber-badge">Room 08</span>
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800&auto=format&fit=crop" alt="IT Consultancy and Facilities Management Room">
+                </div>
+                <div class="room-body">
+                    <div class="room-top-row">
+                        <span class="room-category">Digital &amp; Systems Infrastructure</span>
+                        <span class="room-code-pill">Enterprise Room 08 / 10</span>
+                    </div>
+                    <h3>IT Consultancy &amp; Facilities Management</h3>
+                    <p>Enterprise digital infrastructure planning, data security governance, workflow digitization, and computer facilities management for resilient corporate operations.</p>
+                    <div class="room-highlights">
+                        <span class="room-tag">IT Architecture</span>
+                        <span class="room-tag">Facilities Oversight</span>
+                        <span class="room-tag">Digital Security</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Room 09 -->
+            <article class="corporate-room" id="room-09">
+                <div class="room-visual">
+                    <span class="room-chamber-badge">Room 09</span>
+                    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop" alt="Human Resources Provision and Management Room">
+                </div>
+                <div class="room-body">
+                    <div class="room-top-row">
+                        <span class="room-category">Workforce &amp; Human Capital</span>
+                        <span class="room-code-pill">Enterprise Room 09 / 10</span>
+                    </div>
+                    <h3>Human Resources Provision &amp; Management</h3>
+                    <p>Strategic workforce planning, specialized manpower deployment, organizational staffing coordination, and end-to-end human resource function management.</p>
+                    <div class="room-highlights">
+                        <span class="room-tag">Manpower Provision</span>
+                        <span class="room-tag">Workforce Structuring</span>
+                        <span class="room-tag">HR Operations</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Room 10 -->
+            <article class="corporate-room" id="room-10">
+                <div class="room-visual">
+                    <span class="room-chamber-badge">Room 10</span>
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=800&auto=format&fit=crop" alt="Fire Safety and Fire Fighting Contracting Room">
+                </div>
+                <div class="room-body">
+                    <div class="room-top-row">
+                        <span class="room-category">Life Safety &amp; Turnkey MEP Contracting</span>
+                        <span class="room-code-pill">Enterprise Room 10 / 10</span>
+                    </div>
+                    <h3>Fire Safety &amp; Fire Fighting Contracting</h3>
+                    <p>End-to-end turnkey Fire Safety &amp; Fire Fighting contracting covering Fire Pump Room Installation (Jockey, Main &amp; Diesel Pump), MS/GI Pipe Fitting, Fire Hydrant Systems, Automatic Sprinkler Systems, Fire Alarm &amp; Smoke Detectors, and Online Fire NOC Approval (Nivesh Mitra) for hospitals, schools, hotels, and factories.</p>
+                    <div class="room-highlights">
+                        <span class="room-tag">Fire Pump Room</span>
+                        <span class="room-tag">MS/GI Pipe Fitting</span>
+                        <span class="room-tag">Hydrant &amp; Sprinkler</span>
+                        <span class="room-tag">Fire Alarm &amp; Smoke Detector</span>
+                        <span class="room-tag">Online Fire NOC (Nivesh Mitra)</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Full Technical Breakdown of Room 10: Fire Safety & Fire Fighting Contracting -->
+    <section id="fire-safety">
+        <div class="engineering-showcase">
+            <div class="section-header">
+                <span>Room 10 Technical Command • Turnkey MEP Contracting</span>
+                <h2>Fire Safety &amp; Fire Fighting Contracting</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="sub-grid-3">
+                <div class="fire-subcard">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=700&auto=format&fit=crop" alt="Fire Pump Room Installation">
+                    <div class="fire-subcard-content">
+                        <h4>Fire Pump Room Installation</h4>
+                        <p>Complete design, supply, installation, and commissioning of high-pressure fire pump systems including Jockey Pump, Main Electrical Pump, and Standby Diesel Pump with control panels and pressure gauges.</p>
+                    </div>
+                </div>
+
+                <div class="fire-subcard">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=700&auto=format&fit=crop" alt="MS and GI Pipe Fitting">
+                    <div class="fire-subcard-content">
+                        <h4>MS / GI Pipe Fitting</h4>
+                        <p>Heavy-duty Mild Steel (MS) and Galvanized Iron (GI) pipeline fabrication, precision fitting, structural support erection, hydrostatic pressure testing, and anti-corrosive industrial finishing.</p>
+                    </div>
+                </div>
+
+                <div class="fire-subcard">
+                    <img src="https://images.unsplash.com/photo-1599708153386-62bf3f035c78?q=80&w=700&auto=format&fit=crop" alt="Fire Hydrant System">
+                    <div class="fire-subcard-content">
+                        <h4>Fire Hydrant System</h4>
+                        <p>End-to-end execution of internal wet risers, external yard hydrants, landing valves, hose reel drums, branch pipes, and fire brigade connections for reliable water suppression.</p>
+                    </div>
+                </div>
+
+                <div class="fire-subcard">
+                    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=700&auto=format&fit=crop" alt="Automatic Sprinkler System">
+                    <div class="fire-subcard-content">
+                        <h4>Automatic Sprinkler System</h4>
+                        <p>Engineered pendent, upright, and sidewall automatic sprinkler networks, alarm check valves, and zone control assemblies for rapid, automated fire containment.</p>
+                    </div>
+                </div>
+
+                <div class="fire-subcard">
+                    <img src="https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=700&auto=format&fit=crop" alt="Fire Alarm and Smoke Detector">
+                    <div class="fire-subcard-content">
+                        <h4>Fire Alarm &amp; Smoke Detector</h4>
+                        <p>Installation, integration, and testing of Fire Alarm Control Panels, optical smoke detectors, heat detectors, manual call points, hooters, and emergency response wiring.</p>
+                    </div>
+                </div>
+
+                <div class="fire-subcard">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=700&auto=format&fit=crop" alt="Online Fire NOC Approval Nivesh Mitra">
+                    <div class="fire-subcard-content">
+                        <h4>Online Fire NOC Approval (Nivesh Mitra)</h4>
+                        <p>Complete statutory documentation, technical fire-safety compliance, schematic submission, and end-to-end online Fire NOC approval support through the Nivesh Mitra portal.</p>
+                    </div>
                 </div>
             </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop" alt="Strategic Data Analysis" class="card-img">
-                <div class="card-content">
-                    <h3>Strategic Data Analysis</h3>
-                    <p>In-depth market research, risk assessment, macro-environmental scanning, and competitive intelligence reporting to support critical executive decision-making.</p>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=600&auto=format&fit=crop" alt="Government Tenders" class="card-img">
-                <div class="card-content">
-                    <h3>Government Tenders & Procurement</h3>
-                    <p>Active participation in institutional bidding and government procurement contracts (GeM and public sector channels) to deliver structured public advisory.</p>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=600&auto=format&fit=crop" alt="Publishing" class="card-img">
-                <div class="card-content">
-                    <h3>Literary & Intellectual Publishing</h3>
-                    <p>Developing, editing, and self-publishing impactful non-fiction works, philosophical frameworks, sociological analyses, and literary manuscripts globally.</p>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?q=80&w=600&auto=format&fit=crop" alt="Digital Infrastructure" class="card-img">
-                <div class="card-content">
-                    <h3>Digital Infrastructure Management</h3>
-                    <p>Overseeing high-security proprietary communication channels, digital asset distribution, metadata optimization, and secure remote enterprise coordination.</p>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=600&auto=format&fit=crop" alt="Compliance" class="card-img">
-                <div class="card-content">
-                    <h3>Policy & Governance Compliance</h3>
-                    <p>Ensuring complete regulatory adherence across state and national frameworks, maintaining pristine audit trails, and executing rigorous internal compliance.</p>
+
+            <div class="turnkey-highlight">
+                <h3>Turnkey Fire Safety &amp; Fire Fighting Contracting</h3>
+                <p>ALI SOVEREIGN INSIGHTS GROUP delivers complete turnkey Fire Safety &amp; Fire Fighting contracting projects—covering engineering design, material supply, installation, testing, commissioning, and Online Fire NOC approval—specifically structured for:</p>
+                <div class="sector-list">
+                    <span class="sector-badge">Hospitals</span>
+                    <span class="sector-badge">Schools</span>
+                    <span class="sector-badge">Hotels</span>
+                    <span class="sector-badge">Factories</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="policy-section" id="requirements">
-        <div class="section-title" style="padding-top: 2rem;">
-            <p>Standards & Protocols</p>
-            <h2>Infrastructure & Strict Policy Guidelines</h2>
+    <!-- Founder & CEO Spotlight with User's Uploaded Profile Photo -->
+    <section id="founder">
+        <div class="section-header">
+            <span>Executive Command &amp; Vision</span>
+            <h2>Founder &amp; CEO</h2>
+            <div class="section-divider"></div>
         </div>
+
+        <div class="founder-card">
+            <div class="founder-photo-frame">
+                <img id="founder-avatar" data-role="founder-profile-photo" src="1794940261622.jfif" alt="MD ARMAN ALI - Founder & CEO, ALI SOVEREIGN INSIGHTS GROUP">
+            </div>
+
+            <div class="founder-details">
+                <span class="founder-role-tag">Sovereign Leadership • ASIG</span>
+                <h3>MD ARMAN ALI</h3>
+                <div class="founder-title-line">Founder &amp; Chief Executive Officer (CEO) — ALI SOVEREIGN INSIGHTS GROUP</div>
+                <p>Leading ALI SOVEREIGN INSIGHTS GROUP with decisive strategic clarity, institutional command, and operational discipline. Uniting corporate consultancy, real estate and technical advisory, independent publishing, and turnkey Fire Safety &amp; Fire Fighting contracting under one sovereign enterprise banner.</p>
+                <div class="founder-actions">
+                    <a href="https://www.linkedin.com/in/arman-ali-01825343b" target="_blank" rel="noopener noreferrer" class="btn-linkedin">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                        LinkedIn Profile
+                    </a>
+                    <a href="https://www.amazon.com/author/armanali" target="_blank" rel="noopener noreferrer" class="btn-outline-gold">
+                        Amazon Author Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infrastructure & Strict Policy Guidelines -->
+    <section id="standards">
+        <div class="section-header">
+            <span>Governance &amp; Operational Excellence</span>
+            <h2>Infrastructure &amp; Strict Policy Guidelines</h2>
+            <div class="section-divider"></div>
+        </div>
+
         <div class="policy-grid">
-            <div class="policy-box">
+            <div class="policy-card">
                 <h3>Mandatory Infrastructure</h3>
                 <ul>
-                    <li><strong>Dedicated Hardware:</strong> Every core contributor and operational unit must possess a fully functional, secured Laptop and Mobile device.</li>
-                    <li><strong>Real-Time Connectivity:</strong> Continuous availability for emergency strategic reviews, task dispatches, and secure correspondence.</li>
-                    <li><strong>Asset Isolation:</strong> Dedicated personal computing environments utilized exclusively for high-integrity ASIG operations.</li>
+                    <li><strong>Dedicated Hardware:</strong> Every core contributor and operational unit operates on a secured, high-performance Laptop and Mobile workstation.</li>
+                    <li><strong>Real-Time Connectivity:</strong> Continuous digital readiness for executive reviews, project dispatches, and client coordination.</li>
+                    <li><strong>Asset Isolation:</strong> Dedicated computing environments reserved strictly for high-integrity ASIG operations.</li>
                 </ul>
             </div>
-            <div class="policy-box">
+
+            <div class="policy-card">
                 <h3>Strict Operational Protocols</h3>
                 <ul>
-                    <li><strong>Zero-Tolerance Security:</strong> Absolute confidentiality regarding proprietary insights, client drafts, and strategic data.</li>
-                    <li><strong>Decentralized Execution:</strong> Streamlined task execution where work can be dispatched via digital networks or direct institutional tendering.</li>
-                    <li><strong>Uncompromising Standards:</strong> Zero tolerance for casual errors or substandard outputs across consulting and publishing streams.</li>
+                    <li><strong>Zero-Tolerance Confidentiality:</strong> Absolute data security covering proprietary advisory, engineering blueprints, and client records.</li>
+                    <li><strong>Streamlined Execution:</strong> Agile operational workflows supporting both direct corporate mandates and institutional tenders.</li>
+                    <li><strong>Uncompromising Quality:</strong> Strict adherence to regulatory safety codes and precision standards across every deliverable.</li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <section id="author">
-        <div class="section-title">
-            <p>Authorial Portfolio</p>
-            <h2>Official Amazon Author Profile</h2>
-        </div>
-        <div class="author-box">
-            <h3>Explore Published Works</h3>
-            <p>Discover independent non-fiction titles, philosophical treatises, and sociological analyses authored by Arman Ali and published under global distribution frameworks.</p>
-            <a href="https://www.amazon.com/author/armanali" target="_blank" class="author-btn">Visit Amazon Author Profile</a>
-        </div>
-    </section>
-
+    <!-- Enterprise Compliance -->
     <section id="compliance">
-        <div class="section-title">
-            <p>Legal Transparency</p>
-            <h2>Enterprise Compliance & Certification</h2>
+        <div class="section-header">
+            <span>Legal &amp; Statutory Verification</span>
+            <h2>Enterprise Compliance &amp; Certification</h2>
+            <div class="section-divider"></div>
         </div>
-        <div class="card" style="max-width: 800px; margin: 0 auto; text-align: center;">
-            <div class="card-content">
-                <h3 style="margin-bottom: 1rem; color: var(--accent-gold);">Ministry of MSME Verification</h3>
-                <p style="margin-bottom: 1.5rem;">Ali Sovereign Insights Group operates under legal framework compliance with its official Udyam Registration Number:</p>
-                <div style="font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 700; color: #ffffff; letter-spacing: 2px; background: rgba(197, 160, 89, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
-                    UDYAM-UP-47-0061707
-                </div>
+
+        <div class="spotlight-box">
+            <h3>Ministry of MSME Verification</h3>
+            <p>ALI SOVEREIGN INSIGHTS GROUP operates in full statutory compliance under its official Government of India Udyam Registration:</p>
+            <div class="udyam-number-box">UDYAM-UP-47-0061707</div>
+        </div>
+    </section>
+
+    <!-- Direct Official Communication -->
+    <section id="contact">
+        <div class="spotlight-box">
+            <h3>Direct Official Communication</h3>
+            <p>Connect directly with our corporate desk via WhatsApp message, LinkedIn, or official email for consultancy, turnkey fire safety contracting, and strategic mandates.</p>
+            <div class="contact-channels">
+                <a href="https://wa.me/917880355100?text=Hello%20ALI%20SOVEREIGN%20INSIGHTS%20GROUP%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    Message on WhatsApp
+                </a>
+                <a href="https://www.linkedin.com/in/arman-ali-01825343b" target="_blank" rel="noopener noreferrer" class="btn-linkedin">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                    LinkedIn Profile
+                </a>
+                <a href="mailto:alisovereigninsightsgroup@gmail.com" class="btn-outline-gold">
+                    alisovereigninsightsgroup@gmail.com
+                </a>
             </div>
         </div>
     </section>
 
-    <section id="contact">
-        <div class="contact-section">
-            <h2>Direct Official Communication</h2>
-            <p>No intermediary forms or clutter. Reach out directly through our verified official corporate email addresses for consultancy, institutional collaboration, or strategic inquiries.</p>
-            <div class="email-links">
-                <a href="mailto:aliarman64030@gmail.com" class="email-btn">aliarman64030@gmail.com</a>
-                <a href="mailto:aglbacshhussen@gmail.com" class="email-btn">aglbacshhussen@gmail.com</a>
-            </div>
-        </div>
-    </section>
+    <!-- Floating WhatsApp Message Button (Number Hidden) -->
+    <a href="https://wa.me/917880355100?text=Hello%20ALI%20SOVEREIGN%20INSIGHTS%20GROUP%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Message on WhatsApp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>WhatsApp Inquiry</span>
+    </a>
 
     <footer>
-        <p>&copy; 2026 Ali Sovereign Insights Group (ASIG). All Rights Reserved. Reg. MSME India.
-Founder/CEO: MD ARMAN ALI</p>
+        <p>&copy; 2026 ALI SOVEREIGN INSIGHTS GROUP (ASIG). All Rights Reserved. Registered MSME, India. | Founder &amp; CEO: MD ARMAN ALI</p>
     </footer>
+
+    <script>
+        (function () {
+            const buttons = document.querySelectorAll('.service-nav-btn');
+            const rooms = document.querySelectorAll('.corporate-room');
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const targetId = btn.getAttribute('data-room');
+
+                    buttons.forEach(function (b) {
+                        b.classList.remove('active');
+                    });
+                    btn.classList.add('active');
+
+                    rooms.forEach(function (room) {
+                        room.classList.remove('chamber-highlighted');
+                        if (room.id === targetId) {
+                            room.classList.add('chamber-highlighted');
+                        }
+                    });
+                });
+            });
+        })();
+    </script>
 
 </body>
 </html>
